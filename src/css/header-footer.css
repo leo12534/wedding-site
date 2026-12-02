@@ -6,7 +6,7 @@
 }
 .is-open.primary-header__navigation {
   transition: var(--transition);
-  background-color: var(--clr-secondary-100);
+  background-color: var(--clr-cream);
   position: absolute;
   top: 0;
   left: 0;
@@ -45,11 +45,11 @@
   font-family: var(--ff-hero);
   font-size: var(--fs-700);
   letter-spacing: 0.35rem;
-  color: var(--clr-secondary-400);
+  color: var(--clr-forest-dark);
   transition: var(--transition);
 }
 .primary-header__bar .primary-header__logo:is(:hover, :focus) {
-  color: var(--clr-accent-sec-400);
+  color: var(--clr-peony);
 }
 
 /* Hamburger + Functionalities */
@@ -62,10 +62,10 @@
 }
 
 .nav-toggle svg {
-  fill: var(--clr-secondary-400);
+  fill: var(--clr-forest-dark);
 }
 .nav-toggle[aria-expanded='true'] svg {
-  fill: var(--clr-accent-sec-400);
+  fill: var(--clr-peony);
 }
 .nav-toggle[aria-expanded='true'] ~ .primary-nav {
   display: block;
@@ -76,7 +76,7 @@
 }
 
 .primary-nav__list li:not(:last-child) {
-  border-bottom: 1px solid var(--clr-secondary-200);
+  border-bottom: 1px solid var(--clr-yellow-pink);
   padding: 1.75rem 0;
   width: 100%;
   @media (min-width: 62em) {
@@ -89,20 +89,20 @@
   display: block;
   text-transform: uppercase;
   font-size: var(--fs-300);
-  color: var(--clr-secondary-400);
+  color: var(--clr-forest-dark);
   font-weight: var(--fw-600);
   letter-spacing: 2px;
-  text-shadow: var(--shadow-t-top);
+  text-shadow: var(--shadow-offset-light-sm);
   transition: var(--transition);
 }
 
 .primary-nav__link:hover {
-  color: var(--clr-primary);
+  color: var(--clr-forest);
   transform: translateY(var(--lift));
   font-weight: var(--fw-800);
   text-decoration-line: underline;
   text-decoration-style: wavy;
-  text-decoration-color: var(--clr-primary);
+  text-decoration-color: var(--clr-forest);
 }
 
 @media (min-width: 62em) {
@@ -125,9 +125,9 @@
 /* ==== Header ==== */
 
 .primary-header {
-  background-color: var(--clr-secondary-200);
+  background-color: var(--clr-yellow-pink);
   line-height: 1;
-  border-bottom: 2px solid var(--clr-secondary-600);
+  border-bottom: 2px solid var(--clr-forest-deep);
   /* Own stacking layer so the open mobile menu sits above transformed/animated page content. */
   position: relative;
   z-index: 10;
@@ -141,8 +141,8 @@
 
 .page-title {
   font-size: var(--fs-900);
-  color: var(--clr-primary);
-  text-shadow: var(--shadow-t-bottom--cream);
+  color: var(--clr-forest);
+  text-shadow: var(--shadow-offset-light);
   animation: settle-in var(--entrance);
   animation-delay: var(--delay, 0.3s);
 }
@@ -150,12 +150,12 @@
 /* ==== Inner page titles ==== */
 
 .not-home .page-title {
-  color: var(--clr-primary);
+  color: var(--clr-forest);
   text-shadow: none;
 }
 
 .not-home section .signature {
-  @media (max-width: 48em) {
+  @media (width < 48em) {
     text-align: right;
   }
 }
@@ -163,7 +163,7 @@
 /* ==== Footer ==== */
 
 footer {
-  background: var(--clr-accent-pri-200);
+  background: var(--clr-yellow-pink-light);
   padding: 0.75rem 0;
   font-size: var(--fs-300);
   text-align: center;
@@ -173,7 +173,7 @@ footer svg {
   max-width: 5rem;
 }
 footer .footer__heart {
-  fill: var(--clr-accent-sec-400);
+  fill: var(--clr-peony);
   transform-box: fill-box;
   transform-origin: center;
   animation: pulse var(--duration-slow) ease-in-out infinite alternate;

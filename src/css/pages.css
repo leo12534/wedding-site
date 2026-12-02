@@ -8,14 +8,13 @@
 }
 
 .map-frame {
-  padding: 0.75rem;
-  background-color: var(--clr-accent-pri-400);
-  border: 2px solid var(--clr-secondary-400);
-  border-radius: var(--radius);
+  --panel-bg: var(--clr-yellow-pink);
+  --panel-p: 0.75rem;
+  border: 2px solid var(--clr-forest-dark);
 }
 
 .map-embed--tall {
-  border: 1px solid var(--clr-secondary-400);
+  border: 1px solid var(--clr-forest-dark);
   min-height: 350px;
   height: 100%;
   width: 100%;
@@ -29,7 +28,7 @@
   height: 100vh;
   padding: 0.3rem;
   border-radius: var(--radius);
-  border: 10px solid var(--clr-accent-pri-400);
+  border: 10px solid var(--clr-yellow-pink);
 }
 
 /* ==== Registry ==== */
@@ -39,23 +38,19 @@
 }
 
 .registry__logo {
-  background-color: var(--clr-neutral-100);
-  padding: 1rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-t-bottom--light);
+  --panel-bg: var(--clr-white);
+  box-shadow: var(--shadow-offset-forest);
   margin-inline: auto;
   transition: var(--transition);
   max-width: 15.65rem;
   &:hover {
-    background-color: var(--clr-neutral-50);
+    --panel-bg: var(--clr-white-soft);
     transform: translateY(var(--lift));
   }
 }
 
 .registry__fund {
-  background-color: var(--clr-accent-pri-200);
-  padding: 1rem;
-  border-radius: var(--radius);
+  --panel-bg: var(--clr-yellow-pink-light);
 }
 
 /* ==== FAQs ==== */
@@ -65,9 +60,7 @@
 }
 
 .faq {
-  background-color: var(--clr-neutral-85);
-  border-radius: var(--radius);
-  padding: 0.85rem 1rem;
+  --panel-p: 0.85rem 1rem;
 }
 
 .faq summary {
@@ -83,9 +76,9 @@
   }
 
   &:focus-visible {
-    outline: 3px solid var(--clr-primary);
+    outline: 3px solid var(--clr-forest);
     outline-offset: 4px;
-    border-radius: 4px;
+    border-radius: var(--radius-sm);
   }
 }
 
@@ -93,13 +86,13 @@
   font-family: var(--ff-body);
   font-size: var(--fs-400);
   font-weight: var(--fw-700);
-  color: var(--clr-primary);
+  color: var(--clr-forest);
 }
 
 .faq__icon {
   flex-shrink: 0;
   width: 20px;
-  fill: var(--clr-primary);
+  fill: var(--clr-forest);
   transition: transform var(--duration-fast) var(--ease-out);
 }
 
