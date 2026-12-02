@@ -98,7 +98,7 @@
 
 .primary-nav__link:hover {
   color: var(--clr-primary);
-  transform: translateY(-2px);
+  transform: translateY(var(--lift));
   font-weight: var(--fw-800);
   text-decoration-line: underline;
   text-decoration-style: wavy;
@@ -122,153 +122,29 @@
   }
 }
 
-/* ==== Header ring ==== */
-
-.primary-header__ring {
-  max-width: 3rem;
-  margin: 0 auto;
-  @media (min-width: 62em) {
-    max-width: 4rem;
-  }
-}
-
-/* ==== Header and hero ==== */
+/* ==== Header ==== */
 
 .primary-header {
   background-color: var(--clr-secondary-200);
-  max-height: 90vh;
   line-height: 1;
   border-bottom: 2px solid var(--clr-secondary-600);
   /* Own stacking layer so the open mobile menu sits above transformed/animated page content. */
   position: relative;
   z-index: 10;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.8rem;
-
-  @media (min-height: 30em) {
-    max-height: 145vh;
-  }
-
-  @media (min-height: 48em) {
-    max-height: 90vh;
-  }
+  animation: drop-in var(--entrance);
 }
 
-/* Hero Text Section */
-.primary-header__copy {
-  margin: 0 auto;
-  text-align: center;
-  z-index: 1;
-  @media (min-width: 48em) {
-    transform: translateY(1.5rem);
-  }
+/* On the home pages the hero draws this edge partway down the photos instead (see home.css). */
+.home .primary-header {
+  border-bottom: 0;
 }
 
 .page-title {
   font-size: var(--fs-900);
   color: var(--clr-primary);
   text-shadow: var(--shadow-t-bottom--cream);
-}
-.page-subtitle {
-  font-size: var(--fs-300);
-  font-weight: var(--fw-800);
-  color: var(--clr-primary);
-  text-shadow: var(--shadow-t-top);
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  margin-top: 0.75rem;
-}
-.page-subtitle::before,
-.page-subtitle::after {
-  content: '\2013';
-  padding: 0 0.5rem;
-}
-
-.page-date {
-  position: absolute;
-  transform: translateY(-3rem);
-  text-align: center;
-  font-size: var(--fs-600);
-  font-weight: var(--fw-900);
-  color: var(--clr-accent-pri-100);
-  text-shadow: var(--shadow-t-bottom--dark), 0 2px 14px rgb(0 0 0 / 0.45);
-  text-wrap: balance;
-  z-index: 1;
-  @media (min-width: 48em) {
-    font-size: var(--fs-700);
-    transform: translateY(1rem);
-  }
-  @media (min-width: 62em) {
-    font-size: var(--fs-800);
-  }
-}
-
-/* Hero 3 Column Image Section */
-.primary-header__content {
-  transform: translateY(4rem);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 2rem;
-  @media (min-width: 87.5em) {
-    gap: clamp(2rem, 5vw, 15rem);
-  }
-}
-
-.primary-header__photo,
-.primary-header__photo img {
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  height: 100%;
-  width: 100%;
-  max-height: 450px;
-  max-width: 450px;
-}
-
-.primary-header__photo--arch,
-.primary-header__photo--arch img {
-  border-radius: 10rem 10rem 1rem 1rem;
-  max-height: 700px;
-  max-width: 500px;
-}
-
-/* Mosaic stained-glass frame: generated glass tile with forest-green leading. */
-.primary-header__photo {
-  /* The glass pattern scales with the frame so the panes stay small next to the photo. */
-  background: var(--clr-secondary-400) url(../assets/img/stained-glass.svg) 0 0 / 100px 100px;
-  padding: 0.35rem;
-  flex-basis: 27%;
-  @media (min-width: 48em) {
-    background-size: 170px 170px;
-    padding: 0.75rem;
-  }
-  @media (min-width: 62em) {
-    background-size: 240px 240px;
-    padding: 1rem;
-  }
-}
-.primary-header__photo img {
-  object-fit: cover;
-  border: 3px solid var(--clr-secondary-400);
-}
-
-.primary-header__photo--left {
-  aspect-ratio: 1;
-  align-self: center;
-}
-
-.primary-header__photo--arch {
-  aspect-ratio: 2/3;
-  background-position: 80px 40px;
-  position: relative;
-}
-
-.primary-header__photo--right {
-  aspect-ratio: 1;
-  background-position: 160px 120px;
-  align-self: flex-start;
+  animation: settle-in var(--entrance);
+  animation-delay: var(--delay, 0.3s);
 }
 
 /* ==== Inner page titles ==== */
@@ -298,6 +174,9 @@ footer svg {
 }
 footer .footer__heart {
   fill: var(--clr-accent-sec-400);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse var(--duration-slow) ease-in-out infinite alternate;
 }
 
 .footer__title {

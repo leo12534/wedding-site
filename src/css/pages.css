@@ -48,7 +48,7 @@
   max-width: 15.65rem;
   &:hover {
     background-color: var(--clr-neutral-50);
-    transform: translateY(-5px);
+    transform: translateY(var(--lift));
   }
 }
 
@@ -100,7 +100,7 @@
   flex-shrink: 0;
   width: 20px;
   fill: var(--clr-primary);
-  transition: transform 0.25s ease-out;
+  transition: transform var(--duration-fast) var(--ease-out);
 }
 
 .faq[open] .faq__icon {
