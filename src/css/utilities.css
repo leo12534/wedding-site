@@ -12,7 +12,7 @@
 }
 
 .home section:not(:first-of-type) {
-  border-bottom: 2px solid var(--clr-secondary-600);
+  border-bottom: 2px solid var(--clr-forest-deep);
 }
 
 .home section.intro,
@@ -31,10 +31,10 @@
 }
 
 .not-home section:not(:first-of-type) {
-  border-top: 2px solid var(--clr-secondary-600);
+  border-top: 2px solid var(--clr-forest-deep);
 }
 .not-home section:last-of-type {
-  border-bottom: 2px solid var(--clr-secondary-600);
+  border-bottom: 2px solid var(--clr-forest-deep);
 }
 
 /* ==== Flow spacing ==== */
@@ -94,11 +94,11 @@
 .fw-700 {
   font-weight: var(--fw-700) !important;
 }
-.clr-primary {
-  color: var(--clr-primary) !important;
+.clr-forest {
+  color: var(--clr-forest) !important;
 }
-.clr-accent-sec-100 {
-  color: var(--clr-accent-sec-100) !important;
+.clr-terracotta {
+  color: var(--clr-terracotta) !important;
 }
 .mt-2 {
   margin-top: 1.5rem !important;

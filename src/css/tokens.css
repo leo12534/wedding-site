@@ -1,22 +1,32 @@
 /* ==== Design tokens ==== */
 
-:root {
-  --clr-neutral-50: #ffffffb0;
-  --clr-neutral-85: #f6ecd6;
-  --clr-neutral-100: #fff;
-  --clr-primary: #1f4d3a;
-  --clr-secondary-100: #fdf6e6;
-  --clr-secondary-200: #d0a946;
-  --clr-secondary-400: #173d2d;
-  --clr-secondary-600: #10291f;
-  --clr-accent-pri-100: #fdf6e6;
-  --clr-accent-pri-200: #ecd9a6;
-  --clr-accent-pri-400: #d0a946;
-  --clr-accent-sec-400: #c92a62;
-  --clr-accent-sec-100: #bf4a24;
-  /* Palette: Little Greene Yellow-Pink (#d0a946) for the header and highlights, forest green for text,
-     peony for buttons and links, cream for the page. */
+/*
+  Breakpoints (media queries can't use custom properties, so these are written out where used):
+  - 30em  (480px)   small phones, schedule timeline only
+  - 48em  (768px)   tablet
+  - 62em  (992px)   desktop
+  - 87.5em (1400px) wide screens
+  Use min-width queries, and `(width < 48em)` for the rare phone-only rule.
+*/
 
+:root {
+  /* ---- Colour ----
+     Little Greene Yellow-Pink for the header and highlights, forest green for text,
+     peony for buttons and links, cream for the page. */
+  --clr-yellow-pink: #d0a946;
+  --clr-yellow-pink-light: #ecd9a6;
+  --clr-cream: #fdf6e6;
+  --clr-cream-dark: #f6ecd6;
+  --clr-forest: #1f4d3a;
+  --clr-forest-dark: #173d2d;
+  --clr-forest-deep: #10291f;
+  --clr-peony: #c92a62;
+  --clr-terracotta: #bf4a24;
+  --clr-white: #fff;
+  --clr-white-soft: #ffffffb0;
+  --clr-line: rgb(0 0 0 / 0.08); /* hairlines and inset edges */
+
+  /* ---- Type ---- */
   --ff-hero: 'Alegreya SC', serif;
   --ff-headings: 'Playfair Display', serif;
   --ff-body: 'Montserrat', sans-serif;
@@ -35,7 +45,31 @@
   --fw-800: 800;
   --fw-900: 900;
 
-  /* Motion: every transition and animation on the site uses these. */
+  /* ---- Shape ---- */
+  --radius-sm: 0.375rem; /* tabs, timeline cards, focus rings */
+  --radius: 1rem; /* panels, photos, maps */
+  --radius-lg: 2rem; /* buttons */
+  --radius-arch: 10rem; /* top of the hero's arch photo */
+  --radius-round: 50%;
+
+  /* ---- Shadows ----
+     Box shadows, smallest to largest. */
+  --shadow-xs: 0 1px 3px rgb(0 0 0 / 0.12), 0 1px 2px rgb(0 0 0 / 0.24);
+  --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+  --shadow-lg: 0 4px 20px rgb(0 0 0 / 0.23), 0 0 20px rgb(0 0 0 / 0.19);
+  /* Solid offset shadows (retro print look), for text and buttons. They grow on desktop.
+     The light one is cream blended into the header yellow, so it reads as a soft highlight. */
+  --shadow-light: color-mix(in srgb, var(--clr-cream) 45%, var(--clr-yellow-pink));
+  --shadow-offset-dark: 1px 2px 0 var(--clr-forest-deep);
+  --shadow-offset-forest: 1px 2px 0 var(--clr-forest-dark);
+  --shadow-offset-light: 1px 2px 0 var(--shadow-light);
+  --shadow-offset-light-sm: 1px 1px 0 var(--shadow-light);
+  /* Soft dark glow that keeps light text readable on a photo. */
+  --shadow-glow: 0 2px 14px rgb(0 0 0 / 0.45);
+
+  /* ---- Motion ----
+     Every transition and animation on the site uses these. */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* settles smoothly */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* slight overshoot, for things popping in */
   --duration-fast: 200ms; /* hovers and small state changes */
@@ -47,21 +81,16 @@
   --transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out),
     box-shadow var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out),
     opacity var(--duration-fast) var(--ease-out);
-  --shadow-t-bottom--light: 1px 2px 0px var(--clr-secondary-400);
-  --shadow-t-bottom--dark: 1px 2px 0px var(--clr-secondary-600);
-  --shadow-t-top: 2px 1px 0px var(--clr-secondary-100);
-  --shadow-t-bottom--cream: 2px 3px 0px var(--clr-secondary-100);
 
-  --radius: 1rem;
-  --shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
+  /* ---- Layout ---- */
   --container-padding-x: 1rem;
 }
 
 @media (min-width: 62em) {
   :root {
-    --shadow-t-bottom--light: 2px 4px 0px var(--clr-secondary-400);
-    --shadow-t-bottom--dark: 2px 4px 0px var(--clr-secondary-600);
-    --shadow-t-bottom--cream: 3px 4px 0px var(--clr-secondary-100);
+    --shadow-offset-dark: 2px 4px 0 var(--clr-forest-deep);
+    --shadow-offset-forest: 2px 4px 0 var(--clr-forest-dark);
+    --shadow-offset-light: 2px 3px 0 var(--shadow-light);
     --container-padding-x: 2rem;
   }
 }

@@ -90,28 +90,28 @@ h5 {
 }
 a {
   font-weight: var(--fw-700);
-  color: var(--clr-accent-sec-400);
+  color: var(--clr-peony);
   text-decoration: none;
 }
 a:hover,
 a:focus {
-  color: var(--clr-primary);
+  color: var(--clr-forest);
 }
 
 body {
-  background-color: var(--clr-accent-pri-100);
+  background-color: var(--clr-cream);
   font-family: var(--ff-body);
-  color: var(--clr-secondary-600);
+  color: var(--clr-forest-deep);
   font-size: var(--fs-400);
 }
 
 .section-title {
   font-size: var(--fs-900);
-  color: var(--clr-primary);
+  color: var(--clr-forest);
 }
 .section-title i {
   font-weight: var(--fw-400);
-  color: var(--clr-primary);
+  color: var(--clr-forest);
 }
 .section-title > * {
   display: block;
@@ -119,19 +119,19 @@ body {
 .highlight {
   position: relative;
   font-weight: var(--fw-900);
-  color: var(--clr-primary);
+  color: var(--clr-forest);
   display: inline-block;
 }
 .highlight:before {
   position: absolute;
   content: '';
   inset: 0;
-  background-color: var(--clr-accent-pri-400);
+  background-color: var(--clr-yellow-pink);
   z-index: -1;
   transform: rotate(-3deg);
 }
 .signature {
-  color: var(--clr-primary);
+  color: var(--clr-forest);
   font-weight: var(--fw-900);
   font-size: var(--fs-600);
   display: block;
