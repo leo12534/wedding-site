@@ -2,18 +2,20 @@
 
 :root {
   --clr-neutral-50: #ffffffb0;
-  --clr-neutral-85: #f5f8ff;
+  --clr-neutral-85: #f6ecd6;
   --clr-neutral-100: #fff;
-  --clr-primary: #045dff;
-  --clr-secondary-100: #88f1df;
-  --clr-secondary-200: #16dfbe;
-  --clr-secondary-400: #0b7a67;
-  --clr-secondary-600: #052e27;
-  --clr-accent-pri-100: #fffde6;
-  --clr-accent-pri-200: #fff89a;
-  --clr-accent-pri-400: #ffee02;
-  --clr-accent-sec-400: #ff1053;
-  --clr-accent-sec-100: #e96c69;
+  --clr-primary: #1f4d3a;
+  --clr-secondary-100: #fdf6e6;
+  --clr-secondary-200: #d0a946;
+  --clr-secondary-400: #173d2d;
+  --clr-secondary-600: #10291f;
+  --clr-accent-pri-100: #fdf6e6;
+  --clr-accent-pri-200: #ecd9a6;
+  --clr-accent-pri-400: #d0a946;
+  --clr-accent-sec-400: #c92a62;
+  --clr-accent-sec-100: #bf4a24;
+  /* Palette: Little Greene Yellow-Pink (#d0a946) for the header and highlights, forest green for text,
+     peony for buttons and links, cream for the page. */
 
   --ff-hero: 'Alegreya SC', serif;
   --ff-headings: 'Playfair Display', serif;
@@ -37,6 +39,7 @@
   --shadow-t-bottom--light: 1px 2px 0px var(--clr-secondary-400);
   --shadow-t-bottom--dark: 1px 2px 0px var(--clr-secondary-600);
   --shadow-t-top: 2px 1px 0px var(--clr-secondary-100);
+  --shadow-t-bottom--cream: 2px 3px 0px var(--clr-secondary-100);
 
   --radius: 1rem;
   --shadow: rgba(0, 0, 0, 0.3) 0px 4px 12px;
@@ -47,6 +50,7 @@
   :root {
     --shadow-t-bottom--light: 2px 4px 0px var(--clr-secondary-400);
     --shadow-t-bottom--dark: 2px 4px 0px var(--clr-secondary-600);
+    --shadow-t-bottom--cream: 3px 4px 0px var(--clr-secondary-100);
     --container-padding-x: 2rem;
   }
 }

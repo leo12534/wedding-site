@@ -49,7 +49,7 @@
   transition: var(--transition);
 }
 .primary-header__bar .primary-header__logo:is(:hover, :focus) {
-  color: var(--clr-accent-pri-400);
+  color: var(--clr-accent-sec-400);
 }
 
 /* Hamburger + Functionalities */
@@ -168,12 +168,13 @@
 
 .page-title {
   font-size: var(--fs-900);
-  color: var(--clr-accent-pri-400);
-  text-shadow: var(--shadow-t-bottom--light);
+  color: var(--clr-primary);
+  text-shadow: var(--shadow-t-bottom--cream);
 }
 .page-subtitle {
   font-size: var(--fs-300);
-  font-weight: var(--fw-400);
+  font-weight: var(--fw-800);
+  color: var(--clr-primary);
   text-shadow: var(--shadow-t-top);
   text-transform: uppercase;
   letter-spacing: 4px;
@@ -191,9 +192,10 @@
   text-align: center;
   font-size: var(--fs-600);
   font-weight: var(--fw-900);
-  color: var(--clr-accent-pri-400);
-  text-shadow: var(--shadow-t-bottom--dark);
+  color: var(--clr-accent-pri-100);
+  text-shadow: var(--shadow-t-bottom--dark), 0 2px 14px rgb(0 0 0 / 0.45);
   text-wrap: balance;
+  z-index: 1;
   @media (min-width: 48em) {
     font-size: var(--fs-700);
     transform: translateY(1rem);
@@ -215,56 +217,57 @@
   }
 }
 
-.primary-header__content :is(picture, img) {
-  border-radius: 10rem 10rem 1rem 1rem;
+.primary-header__photo,
+.primary-header__photo img {
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   height: 100%;
   width: 100%;
-  /*  */
-  max-height: 700px;
-  max-width: 500px;
-}
-
-.primary-header__content :is(picture, img):not(:nth-child(2)) {
-  border-radius: 1rem;
   max-height: 450px;
   max-width: 450px;
 }
 
-.primary-header__content picture {
-  background-image: url(../assets/img/stained-glass-3.webp);
-  padding: 0.15rem;
-  flex-basis: 27%;
-  @media (min-width: 48em) {
-    padding: 0.5rem;
-  }
-  @media (min-width: 62em) {
-    padding: 0.75rem;
-  }
-}
-.primary-header__content picture img {
-  object-fit: cover;
-  border: 4px double var(--clr-secondary-200);
+.primary-header__photo--arch,
+.primary-header__photo--arch img {
+  border-radius: 10rem 10rem 1rem 1rem;
+  max-height: 700px;
+  max-width: 500px;
 }
 
-.primary-header__content picture:nth-child(1) {
-  aspect-ratio: 3/3;
-  background-size: 1000px 1000px;
-  background-position: bottom left;
+/* Mosaic stained-glass frame: generated glass tile with forest-green leading. */
+.primary-header__photo {
+  /* The glass pattern scales with the frame so the panes stay small next to the photo. */
+  background: var(--clr-secondary-400) url(../assets/img/stained-glass.svg) 0 0 / 100px 100px;
+  padding: 0.35rem;
+  flex-basis: 27%;
+  @media (min-width: 48em) {
+    background-size: 170px 170px;
+    padding: 0.75rem;
+  }
+  @media (min-width: 62em) {
+    background-size: 240px 240px;
+    padding: 1rem;
+  }
+}
+.primary-header__photo img {
+  object-fit: cover;
+  border: 3px solid var(--clr-secondary-400);
+}
+
+.primary-header__photo--left {
+  aspect-ratio: 1;
   align-self: center;
 }
 
-.primary-header__content picture:nth-child(2) {
+.primary-header__photo--arch {
   aspect-ratio: 2/3;
-  background-size: 150px 150px;
-  background-position: top right;
+  background-position: 80px 40px;
   position: relative;
 }
 
-.primary-header__content picture:nth-child(3) {
-  aspect-ratio: 3/3;
-  background-size: 1000px 1000px;
-  background-position: top right;
+.primary-header__photo--right {
+  aspect-ratio: 1;
+  background-position: 160px 120px;
   align-self: flex-start;
 }
 

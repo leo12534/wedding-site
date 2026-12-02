@@ -94,7 +94,6 @@ if (!prefersReducedMotion && window.gsap) {
         animation: gsap.timeline().to(picture, {
           yPercent: gsap.utils.random(-10, -5),
           scale: gsap.utils.random(1, 1.02),
-          padding: '4px',
         }),
       });
     });

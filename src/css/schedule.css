@@ -203,7 +203,7 @@
 }
 
 .timeline__content span {
-  color: #2c7a7b;
+  color: var(--clr-accent-sec-400);
   font-size: 1.1em;
   font-weight: bold;
 }
