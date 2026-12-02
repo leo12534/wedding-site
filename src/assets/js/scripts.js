@@ -6,14 +6,14 @@ const desktopQuery = window.matchMedia('(min-width: 62em)');
 // ---------------------------------------------------------------------------
 // Mobile navigation
 // ---------------------------------------------------------------------------
-const hamburger = document.querySelector('.hamburger');
+const hamburger = document.querySelector('.nav-toggle');
 const headerNavigation = document.querySelector('.primary-header__navigation');
 
 if (hamburger && headerNavigation) {
   hamburger.addEventListener('click', () => {
     const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
     hamburger.setAttribute('aria-expanded', String(!isOpen));
-    headerNavigation.classList.toggle('open', !isOpen);
+    headerNavigation.classList.toggle('is-open', !isOpen);
   });
 }
 
@@ -23,7 +23,7 @@ if (!prefersReducedMotion && window.gsap) {
   // Intro photos drift with the mouse (desktop, home page only)
   // -------------------------------------------------------------------------
   const intro = document.querySelector('.intro');
-  const floatingImages = [...document.querySelectorAll('.intro-imgs img')].map((img) => ({
+  const floatingImages = [...document.querySelectorAll('.intro__photos img')].map((img) => ({
     direction: img.dataset.direction === 'right' ? -1 : 1,
     multiplier: Number(img.dataset.multiplier),
     moveX: gsap.quickTo(img, 'x', { duration: 3, ease: 'back.out' }),
@@ -61,15 +61,15 @@ if (!prefersReducedMotion && window.gsap) {
   // -------------------------------------------------------------------------
   gsap
     .timeline({ defaults: { ease: 'back.out(1.7)' } })
-    .set('.gsap-hero', { opacity: 0 })
-    .set('.primary-header, .svg-ring', { yPercent: -500 })
+    .set('.js-reveal', { opacity: 0 })
+    .set('.primary-header, .primary-header__ring', { yPercent: -500 })
     .set('.page-title', { yPercent: 500 })
     .set('.page-subtitle', { xPercent: -500 })
     .to('.primary-header', { opacity: 1, yPercent: 0 }, 0.5)
     .to('.primary-header__navigation', { opacity: 1, yPercent: 0 })
-    .set('.svg-ring', { scale: 1.75 })
-    .to('.svg-ring', { opacity: 1, duration: 1.5, scale: 1, yPercent: 0, ease: 'bounce.out' }, '<')
-    .to('.svg-ring', { duration: 0.5, rotate: 20, yoyo: true, repeat: 1, ease: 'power1.out' }, '-=1.5')
+    .set('.primary-header__ring', { scale: 1.75 })
+    .to('.primary-header__ring', { opacity: 1, duration: 1.5, scale: 1, yPercent: 0, ease: 'bounce.out' }, '<')
+    .to('.primary-header__ring', { duration: 0.5, rotate: 20, yoyo: true, repeat: 1, ease: 'power1.out' }, '-=1.5')
     .set('.page-title', { scale: 3 })
     .to('.page-title', { opacity: 1, yPercent: 0, scale: 1, duration: 0.75 }, '+=0.3')
     .set('.primary-header__content picture', { scale: 0, yPercent: 500 })
@@ -103,7 +103,7 @@ if (!prefersReducedMotion && window.gsap) {
   // -------------------------------------------------------------------------
   // Footer heart pulse
   // -------------------------------------------------------------------------
-  gsap.to('.svg-heart', {
+  gsap.to('.footer__heart', {
     transformOrigin: '50% 50%',
     scale: 1.5,
     rotate: -5,

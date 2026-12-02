@@ -1,0 +1,183 @@
+/* ==== Intro ==== */
+
+.intro {
+  --section-m-t: 7.5rem;
+  @media (min-width: 48em) {
+    --container-p-x: 5rem;
+    position: relative;
+    text-align: center;
+  }
+  @media (min-width: 62em) {
+    --container-p-x: 10.5rem;
+  }
+  @media (min-width: 75em) {
+    --section-m-t: 10rem;
+  }
+  @media (min-width: 87.5em) {
+    --section-m-t: 20rem;
+    --container-p-x: 23rem;
+  }
+  @media (min-width: 100em) {
+    --section-m-t: 25rem;
+  }
+}
+
+.intro__photos {
+  display: flex;
+  justify-content: space-between;
+  background-color: var(--clr-accent-pri-200);
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--clr-secondary-400);
+  border-bottom: 1px solid var(--clr-secondary-400);
+  @media (min-width: 48em) {
+    background-color: none;
+    padding: 0 0;
+    border: none;
+  }
+}
+
+.intro__photos img {
+  object-fit: cover;
+  aspect-ratio: 10/9;
+  max-width: 32%;
+  border: 3px double var(--clr-secondary-400);
+  border-radius: var(--radius);
+  @media (min-width: 48em) {
+    aspect-ratio: inherit;
+    position: absolute;
+    max-width: 8rem;
+    z-index: -1;
+    box-shadow: var(--shadow);
+  }
+  @media (min-width: 87.5em) {
+    max-width: 15rem;
+  }
+}
+.intro__photos img:nth-child(1) {
+  object-position: 25% 10%;
+  @media (min-width: 48em) {
+    left: 0rem;
+    top: 0;
+  }
+  @media (min-width: 62em) {
+    left: 3rem;
+    top: 10rem;
+    transform: rotate(-2deg);
+  }
+}
+
+@media (min-width: 48em) {
+  .intro__photos img:nth-child(2) {
+    z-index: 1;
+    right: 5rem;
+    bottom: 0;
+    transform: rotate(-4deg);
+  }
+  .intro__photos img:nth-child(3) {
+    right: 0;
+    bottom: 0;
+  }
+}
+@media (min-width: 62em) {
+  .intro__photos img:nth-child(2) {
+    right: 7rem;
+    bottom: 0rem;
+  }
+  .intro__photos img:nth-child(3) {
+    right: 2.5rem;
+    bottom: 3rem;
+  }
+}
+
+/* ==== Venue ==== */
+
+.home .venue,
+.home .hotel {
+  background: var(--clr-neutral-85);
+}
+.venue__grid {
+  display: grid;
+  grid-template-areas:
+    'venue-picture '
+    'venue-map '
+    'venue-tips';
+  @media (min-width: 62em) {
+    grid-template-areas:
+      'venue-picture venue-picture venue-map'
+      'venue-picture venue-picture venue-tips';
+  }
+}
+
+.venue {
+  border-top: 2px solid var(--clr-secondary-600);
+  border-bottom: 2px solid var(--clr-secondary-600);
+}
+.venue__grid > * {
+  outline: 1px solid var(--clr-secondary-600);
+  padding: 0.5rem;
+}
+
+.venue__picture {
+  position: relative;
+  grid-area: venue-picture;
+}
+
+.venue__picture .venue__info {
+  position: absolute;
+  bottom: 0;
+  padding: 1rem;
+}
+
+.venue__picture .venue__info .section-title {
+  font-size: var(--fs-800);
+  @media (min-width: 48em) {
+    font-size: var(--fs-900);
+  }
+}
+.venue__picture .venue__info .section-title i {
+  color: var(--clr-accent-pri-100);
+}
+.venue__picture .venue__info .section-title b {
+  color: var(--clr-accent-pri-400);
+}
+.venue__picture .venue__info .venue__address {
+  color: var(--clr-accent-pri-100);
+  font-size: var(--fs-300);
+}
+
+.venue__picture .venue__img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Right Side - MAP */
+.venue__map {
+  grid-area: venue-map;
+  background-color: var(--clr-accent-pri-400);
+  min-height: 16rem;
+}
+#venue-map {
+  border: 1px solid var(--clr-secondary-600);
+  margin: 0 auto;
+  border-radius: var(--radius);
+  height: 100%;
+}
+
+.venue__tips {
+  grid-area: venue-tips;
+  padding: 2rem 0;
+}
+.venue__tips .section-title {
+  font-size: var(--fs-700);
+}
+
+.venue__badge {
+  display: none;
+  @media (min-width: 48em) {
+    max-width: 10rem;
+    display: block;
+    position: absolute;
+    right: 2rem;
+    top: 1.5rem;
+  }
+}

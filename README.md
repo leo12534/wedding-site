@@ -28,9 +28,10 @@ and private details (addresses, bank details, contact numbers) have been removed
 ## Tech
 
 - Plain HTML, with no framework
-- Sass, using `@use`/`@forward` and split into base, utilities, components and layouts
+- Plain modern CSS: native nesting, custom properties for design tokens, and `clamp()` for fluid type. It is split
+  into 8 files by job (tokens, base, utilities, components, then sections and pages)
 - GSAP 3 + ScrollTrigger, loaded from a CDN
-- Build with npm scripts: Sass compile → PostCSS (Autoprefixer + cssnano) → copy assets
+- Build with npm scripts: PostCSS (postcss-import to join the files → Autoprefixer → cssnano) → copy assets
 - Dev server: Browsersync with live reload
 - Deployment: a GitHub Actions workflow builds the site and publishes it to GitHub Pages
 
@@ -42,11 +43,16 @@ src/
 ├── assets/
 │   ├── img/            # WebP photos and SVG illustrations
 │   └── js/scripts.js   # navigation + GSAP animation
-└── sass/
-    ├── base/           # reset, design tokens (:root), typography
-    ├── utilities/      # helpers, container, flex and flow spacing
-    ├── components/     # button, nav, banner, map, SVGs
-    └── layouts/        # page-specific styles
+└── css/
+    ├── style.css          # entry point: imports the files below, in order
+    ├── tokens.css         # design tokens: colours, fonts, type scale
+    ├── base.css           # reset + typography
+    ├── utilities.css      # container, flow spacing, even columns, helpers
+    ├── components.css     # button, archive banner, map embed
+    ├── header-footer.css  # navigation, header/hero and footer shared by every page
+    ├── home.css           # intro and venue sections (home + Spanish page)
+    ├── schedule.css       # schedule tabs and timeline
+    └── pages.css          # accommodation, things to do, registry, FAQs
 public/                 # build output (not committed)
 ```
 
