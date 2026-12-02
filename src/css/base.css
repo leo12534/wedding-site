@@ -137,3 +137,57 @@ body {
   display: block;
   position: relative;
 }
+
+/* ==== Motion ==== */
+
+/*
+  Shared animations. Entrances only say where they start from, so they always finish at the element's own styles.
+  Use them with the motion tokens, e.g. `animation: rise-in var(--entrance); animation-delay: 0.3s;`.
+  They use the individual translate/scale/rotate properties so they never fight a transform set elsewhere.
+*/
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 1.5rem;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+@keyframes settle-in {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}
+@keyframes ring-in {
+  0% {
+    opacity: 0;
+    scale: 1.75;
+  }
+  60% {
+    opacity: 1;
+    scale: 1;
+    rotate: 20deg;
+  }
+}
+@keyframes pulse {
+  to {
+    scale: 1.25;
+    rotate: -5deg;
+  }
+}
+@keyframes lift {
+  to {
+    translate: 0 var(--lift-by, -6%);
+  }
+}
